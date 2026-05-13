@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Approval Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Loan Approval Prediction System</h1>
+        <p>Enter applicant details to predict whether the loan will be approved.</p>
+
+        <form action="/predict" method="post" class="form-grid">
+
+            <!-- Row 1 -->
+            <div class="form-group">
+                <label for="Gender">Gender</label>
+                <select id="Gender" name="Gender" required>
+                    <option value="1">Male</option>
+                    <option value="0">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Married">Married</label>
+                <select id="Married" name="Married" required>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Dependents">Dependents</label>
+                <select id="Dependents" name="Dependents" required>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3+</option>
+                </select>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="form-group">
+                <label for="Education">Education</label>
+                <select id="Education" name="Education" required>
+                    <option value="1">Graduate</option>
+                    <option value="0">Not Graduate</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Self_Employed">Self Employed</label>
+                <select id="Self_Employed" name="Self_Employed" required>
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ApplicantIncome">Applicant Income</label>
+                <input type="number" id="ApplicantIncome" name="ApplicantIncome" placeholder="e.g. 7500" required>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="form-group">
+                <label for="CoapplicantIncome">Coapplicant Income</label>
+                <input type="number" id="CoapplicantIncome" name="CoapplicantIncome" placeholder="e.g. 2000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="LoanAmount">Loan Amount (₹ in thousands)</label>
+                <input type="number" step="0.01" id="LoanAmount" name="LoanAmount" placeholder="e.g. 1.30" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Loan_Amount_Term">Loan Term (months)</label>
+                <input type="number" id="Loan_Amount_Term" name="Loan_Amount_Term" value="360" required>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="form-group">
+                <label for="Credit_History">Credit History</label>
+                <select id="Credit_History" name="Credit_History" required>
+                    <option value="1">Good (1)</option>
+                    <option value="0">Bad (0)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Property_Area">Property Area</label>
+                <select id="Property_Area" name="Property_Area" required>
+                    <option value="0">Rural</option>
+                    <option value="1">Semiurban</option>
+                    <option value="2">Urban</option>
+                </select>
+            </div>
+
+            <!-- Empty placeholder to keep grid balanced -->
+            <div class="form-group"></div>
+
+            <!-- Button -->
+            <button type="submit">🔍 Predict Loan Approval</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result {{ color }}">
+            <h2>{{ prediction_text }}</h2>
+
+            {% if probability %}
+            <p><strong>Approval Probability:</strong> {{ probability }}%</p>
+            <p><strong>📊 Risk Level:</strong> {{ risk_level }}</p>
+            <p><strong>🧮 Estimated EMI:</strong> ₹{{ emi }} / month</p>
+            <p><strong>📈 Debt-to-Income Ratio:</strong> {{ dti }}%</p>
+
+            <div class="tips-box">
+                <h3>💡 Approval Tips</h3>
+                <ul>
+                    {% for tip in tips %}
+                    <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
